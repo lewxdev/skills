@@ -6,7 +6,7 @@ a collection of reusable [agent skills](https://agentskills.io/) for my developm
 
 | skill | purpose |
 | --- | --- |
-| [`github-issue`](skills/github-issue/SKILL.md) | draft and create issues that follow the target repository's templates and contribution guidelines |
+| [`github-issue`](skills/github-issue/SKILL.md) | draft and review GitHub contributions that follow the target repository's policies |
 
 ## install
 
