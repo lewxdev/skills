@@ -1,0 +1,10 @@
+name: commitlint
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: lewxdev/commitlint-config/.github/workflows/commitlint.yml@main
