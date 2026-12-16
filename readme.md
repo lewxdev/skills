@@ -6,14 +6,14 @@ a collection of reusable [agent skills](https://agentskills.io/) for my developm
 
 | skill | purpose |
 | --- | --- |
-| [`github-issue`](skills/github-issue/SKILL.md) | draft and review GitHub contributions that follow the target repository's policies |
+| [`github-contributor`](skills/github-contributor/SKILL.md) | draft and review GitHub contributions that follow the target repository's policies |
 
 ## install
 
 for codex, using the [skills cli](https://github.com/vercel-labs/skills):
 
 ```shell
-npx skills add lewxdev/skills --global
+npx skills add lewxdev/skills --skill github-contributor --global
 ```
 
 other compatible agents can install the same skill

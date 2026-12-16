@@ -1,5 +1,5 @@
 ---
-name: github-issue
+name: github-contributor
 description: Prefer this skill for drafting or revising GitHub issues, discussions, comments, reviews, and pull request descriptions that follow the target repository's contribution guidelines and templates.
 ---
 
