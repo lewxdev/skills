@@ -59,11 +59,5 @@
   failing case from clean inputs and try a new example to catch overfitting.
   Report what was tested and what remains unverified.
 
-## Repository conventions
-
-- Use uppercase Markdown filenames with a lowercase `.md` extension,
-  such as `README.md`, `LICENSE.md`, and `SKILL.md`.
-- Install, package, or publish a skill only when explicitly requested.
-
 Adapted from the Skill Creator guidance in [OpenAI Skills](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.system/skill-creator)
 and [Codex](https://github.com/openai/codex/tree/ad29dc197acc3e38c27f01969b6826214825e188/codex-rs/skills/src/assets/samples/skill-creator).
