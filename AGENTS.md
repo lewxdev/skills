@@ -59,5 +59,7 @@
   failing case from clean inputs and try a new example to catch overfitting.
   Report what was tested and what remains unverified.
 
-Adapted from the Skill Creator guidance in [OpenAI Skills](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.system/skill-creator)
-and [Codex](https://github.com/openai/codex/tree/ad29dc197acc3e38c27f01969b6826214825e188/codex-rs/skills/src/assets/samples/skill-creator).
+Adapted from the Skill Creator guidance in [openai/skills] and [openai/codex].
+
+[openai/skills]: https://github.com/openai/skills/tree/49f948f/skills/.system/skill-creator
+[openai/codex]: https://github.com/openai/codex/tree/ad29dc1/codex-rs/skills/src/assets/samples/skill-creator
