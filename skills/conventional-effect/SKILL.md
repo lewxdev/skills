@@ -1,9 +1,9 @@
 ---
-name: effect-conventions
+name: conventional-effect
 description: Use when writing or reviewing Effect v4 TypeScript, especially pipelines, generators, imports, collection types, and missing values.
 ---
 
-# Effect conventions
+# Conventional Effect
 
 Follow the project’s documented conventions and configured checks first. Where they leave a choice open, use the defaults below. No formatter, linter, or language service is required to use this skill
 
