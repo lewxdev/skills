@@ -8,6 +8,7 @@ a collection of reusable [agent skills](https://agentskills.io/) for my developm
 | --- | --- |
 | [`conventional-effect`](skills/conventional-effect/SKILL.md) | write and review Effect v4 TypeScript using project conventions |
 | [`github-contributor`](skills/github-contributor/SKILL.md) | draft and review GitHub contributions that follow the target repository's policies |
+| [`prose-blog`](skills/prose-blog/SKILL.md) | draft and revise standalone blog posts while preserving the author's voice |
 
 ## install
 
