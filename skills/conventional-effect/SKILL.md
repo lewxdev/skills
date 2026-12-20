@@ -5,7 +5,7 @@ description: Use when writing or reviewing Effect v4 TypeScript, especially pipe
 
 # Conventional Effect
 
-Follow the project’s documented conventions and configured checks first. Where they leave a choice open, use the defaults below. No formatter, linter, or language service is required to use this skill
+Follow the project’s documented conventions and configured checks first. Where they leave a choice open, follow consistent patterns in nearby code. Otherwise, use the defaults below. No formatter, linter, or language service is required to use this skill
 
 ## Composition
 
