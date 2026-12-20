@@ -6,6 +6,7 @@ a collection of reusable [agent skills](https://agentskills.io/) for my developm
 
 | skill | purpose |
 | --- | --- |
+| [`effect-conventions`](skills/effect-conventions/SKILL.md) | write and review Effect v4 TypeScript using project conventions |
 | [`github-contributor`](skills/github-contributor/SKILL.md) | draft and review GitHub contributions that follow the target repository's policies |
 
 ## install
