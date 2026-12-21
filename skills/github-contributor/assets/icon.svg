@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" stroke-linejoin="round" stroke-linecap="round">
 <title>PR conversation</title>
-<rect width="64" height="64" rx="17" fill="#20243A"/>
+<rect width="64" height="64" rx="12" fill="#20243A"/>
 <g transform="translate(4.48 5.1) scale(.86)">
 <path d="M17 10H47Q56 10 56 19V38Q56 47 47 47H30L17 56V47Q8 47 8 38V19Q8 10 17 10Z" fill="#B399FF"/>
 <g transform="translate(1 -.2)"><path d="M24 20V38M24 33C24 26 40 33 40 21" fill="none" stroke="#20243A" stroke-width="4"/>
