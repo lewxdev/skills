@@ -1,38 +1,72 @@
 ---
 name: conventional-effect
-description: Use when writing or reviewing Effect v4 TypeScript, especially pipelines, generators, imports, collection types, and missing values.
+description: Use when writing, refactoring, or reviewing Effect v4 TypeScript, especially composition, imports, type inference, domain modeling, missing values, and service boundaries.
 ---
 
 # Conventional Effect
 
-Follow the project’s documented conventions and configured checks first. Where they leave a choice open, follow consistent patterns in nearby code. Otherwise, use the defaults below. No formatter, linter, or language service is required to use this skill
+Follow project docs and checks, then consistent nearby code, then these
+defaults. Use the installed Effect v4. Flag other majors before proceeding.
+If unspecified, use the latest stable v4.
+
+Consult the installed `effect` package's `AGENTS.md` and `ai-docs/` as needed
+for version-specific APIs and patterns. Prefer this skill for style.
 
 ## Composition
 
-- Prefer `Function.pipe` for short transformations, with data-last Effect combinators when they fit. Use `.pipe()` sparingly, when starting from the value reads more naturally
-- In either form, start the arguments on the next line after `(`, even for one step. Keep one idea per line. Put custom logic inside a combinator such as `Effect.map(format)` rather than adding free-standing functions or values as steps
-- Split a pipeline when it starts doing multiple jobs, not when it hits a fixed number of steps. Use a generator when naming intermediate results makes dependencies clearer. A program entrypoint or service `make` can also be a natural place for `Effect.gen`, but neither requires it
-- Prefer `Effect.fn("name")` for reusable operations worth tracing and `Effect.fnUntraced` when a span adds no value. A plain function returning a clear pipeline is fine. Keep pipelines visible instead of passing extra pipeline arguments to `Effect.fn`
+- Call simple operations directly. Prefer pipelines to nested transformations.
+  Keep steps in the function body, out of extra arguments to declaration
+  or tracing helpers. To defer effectful callbacks until execution, put
+  the pipeline inside the evaluation callback.
+- Prefer data-last combinators and pipeable helpers (configuration first).
+  Return a suitable combinator directly to preserve its accepted inputs.
+- Replace functions that only forward input with `Function.compose` for
+  two steps or `Function.flow` for three or more. Try type arguments on
+  the first combinator before adding a parameter solely for inference.
+- For concrete values or inputs worth naming or reusing, prefer
+  `Function.pipe()` over `pipe()`. Use `.pipe()` sparingly when the value
+  reads better first. Start arguments on the next line after `(`, even
+  for one step. Keep one idea per line.
+- Split pipelines by responsibility. Use generators when naming
+  intermediate results clarifies dependencies or control flow.
 
-```ts
-import { Array, Effect, Function } from "effect"
+## Imports and abstractions
 
-const displayNames = Function.pipe(
-  Effect.succeed(Array.make("Aster", "Rowan")),
-  Effect.map(Array.join(", ")),
-)
-```
+- Prefer named imports from `effect` and module-qualified operations.
+  Use namespace subpath imports when the build requires them.
+- Look for an Effect primitive before a JavaScript API. Choose what
+  expresses intent and composes naturally. Normalize inputs only when
+  it simplifies later steps.
+- Prefer existing optional operations for possibly absent results.
+  Otherwise lift the precondition into `Option` and transform valid inputs.
+  When only the present case needs work, compose without unwrapping.
+  Branch explicitly when alternatives need distinct logic.
 
-## Types and APIs
+## Types and boundaries
 
-- Prefer named imports from `effect` in applications. Use namespace subpath imports such as `import * as Effect from "effect/Effect"` when the build needs them
-- Let local and pipeline return types infer. Specify the success, error, and requirements types where a boundary needs a stable contract, unless an existing interface already states it
-- Look for the Effect primitive before reaching for a standard JavaScript API: `Array`, `HashMap`, `Option`, or `Tuple` when they fit. Use a tuple for a fixed positional result and an array for a variable-length result
-- Keep shared code on portable Effect services. Isolate runtime-specific imports in the project’s adapter or entrypoint; follow its layout rather than requiring a particular directory or filename
-- Use a ternary for a simple binary return when no Effect combinator makes it clearer. Don’t unwrap an Effect value just to force a ternary
+- Infer callback parameters and return types, including exports. Annotate
+  at the earliest point needed, then recheck downstream inference without
+  redundant annotations.
+- Prefer `Schema.Class` or `Schema.Opaque` to define a named domain type
+  and runtime schema together. Infer incidental local shapes.
+- Keep valid absence as a value. Fail where a caller requires a result.
+  Use domain errors for distinct handling or useful context. Keep
+  unexpected defects separate from expected failures.
+- Group direct service lookups (`yield* Service`) at the start of each
+  `Effect.gen` or `Effect.fn` generator body, before application work.
+  Preserve provider scopes and behavior. Leave effects and resource
+  acquisitions in place.
+- Trace application and service operations where timing or failure matters.
+  Leave small transformations, composition helpers, and callback adapters
+  untraced by default. Isolate runtime dependencies at application boundaries.
 
-## Missing values
+## Verification and review
 
-Keep an ordinary missing lookup as `Option`; absence may be a valid result, not an error
+Check emitted signatures for widening or narrowing. Type-check valid
+calls and confirm invalid inputs are rejected. Verify typed errors,
+required services, and execution timing. For throw-only callbacks, check
+when the defect surfaces and rule out spurious errors or requirements.
 
-If absence must fail, use `Effect.fromOption`, which defaults to `Cause.NoSuchElementError`. Add a custom error only when the caller needs different handling or useful domain context
+Preserve behavior unless asked to change it. Avoid unrelated edits.
+Separate correctness issues, project convention violations, and optional
+style suggestions. Explain each consequence.
