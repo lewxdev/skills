@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img">
   <title>prose-blog</title>
-  <rect width="64" height="64" rx="17" fill="#BD4030"/>
+  <rect width="64" height="64" fill="#BD4030"/>
   <path d="M13 51L19 25L34 19L45 30L39 45Z" fill="white"/>
   <path d="M37 15L41 11Q44 8 47 11L53 17Q56 20 53 23L49 27Z" fill="#FFDA86"/>
   <path d="M12 52L29 35" stroke="#BD4030" stroke-width="4"/>
