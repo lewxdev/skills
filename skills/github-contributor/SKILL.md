@@ -29,7 +29,9 @@ List each material gap and how to resolve it. Mark incomplete drafts and resolve
 
 Use the native issue template or form when possible. Copying its text alone doesn't apply defaults. If bypassing it, flag specific metadata at risk (such as labels or assignees) and offer the form link. Check workflow triggers and conditions before claiming automation will be affected.
 
-Confirm the destination, exact text, proposed title, metadata, and review action as applicable. Verify labels exist. Obtain explicit approval for anything the user hasn't already authorized. Don't ask again when the approved content and action are unchanged.
+Separate permission to publish from approval of the exact draft. "File an issue about this" authorizes filing, but leaves the wording open. Show the full text, including any title, and wait for explicit approval before posting. If you change approved wording or add anything (even a required disclosure), show the revised draft and get approval again.
+
+Confirm the destination, metadata, and review action as applicable. Verify labels exist. Ask only for missing approvals. If the user directs you to post exact text they supplied or already approved and nothing has changed, proceed without asking again.
 
 If success is uncertain, check for the original. Stop if still unsure. After confirmed failure, try an authorized fallback and say why. Before switching, flag possible account or app attribution changes and confirm authorization. If blocked, return the draft and explain why.
 
